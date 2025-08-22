@@ -1,0 +1,47 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  MANAGER
+  RECRUITER
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  password  String
+  email     String   @unique
+  birthDate DateTime?
+  createdAt DateTime @default(now())
+  role      Role
+  recruiter Recruiter?
+  manager   Manager?
+}
+
+model Recruiter {
+  id        Int      @id @default(autoincrement())
+  bio       String?
+  avatar    String?
+  phone     String
+  company   String?
+  userId    Int      @unique
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Manager {
+  id        Int      @id @default(autoincrement())
+  bio       String?
+  avatar    String?
+  phone     String
+  company   String?
+  userId    Int      @unique
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+}
