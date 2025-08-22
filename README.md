@@ -37,6 +37,9 @@ Para rodar este projeto é necessário instalar:
 
 2. Configurar as variáveis de ambiente copiando o conteúdo do arquivo .env.example para o arquivo .env (você precisará criá-lo).
 
+3. Instalar as dependências: 
+    <pre markdown="1">npm install</pre>
+
 3. Dentro da pasta root do projeto, subir os containeres usando o comando abaixo: 
     <pre markdown="1">docker compose up -d</pre>
 
