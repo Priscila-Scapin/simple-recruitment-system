@@ -2,8 +2,8 @@
 
 Este projeto é um sistema de gerenciamento de recrutamento e seleção. Como essa é uma área com muitos dados e processos, a ideia é oferecer uma plataforma que centralize informações e ferramentas essenciais ao fluxo de recrutamento/seleção, disponibilizando-as de maneira simples, intuitiva e acessível para todos os profissionais envolvidos.
 
-
 ⚠️ Este é um projeto em andamento, de modo que ainda há implementações pendentes. A lista de itens em __"Próximos passos"__ pode aumentar.
+
 ---
 
 ## 🛠️ Tecnologias Utilizadas
