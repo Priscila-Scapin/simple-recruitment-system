@@ -44,7 +44,8 @@ Para rodar este projeto é necessário instalar:
     <pre markdown="1">npx migrate prisma deploy</pre>
 
 
-💡* _Recomenda-se o uso do Docker Desktop, mais simples de visualizar e já inclui o Docker compose._
+💡* _Recomenda-se o uso do Docker Desktop, mais simples de visualizar e já inclui o Docker compose._,
+
 ---
 
 ### 🛣️ Próximos passos:
