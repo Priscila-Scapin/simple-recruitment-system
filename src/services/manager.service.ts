@@ -1,8 +1,12 @@
-import { prisma } from "../infrastruture/prisma/client";
+import { z } from "zod";
 import { Role } from "@prisma/client";
+import { managerSchema } from "@/schemas/manager.schema";
+import { prisma } from "../infrastruture/prisma/client";
+
+export type CreateManagerInput = z.infer<typeof managerSchema>;
 
 export const managerService = {
-  createManagerWithUser: async (data: any) => {
+  createManagerWithUser: async (data: CreateManagerInput) => {
     return await prisma.$transaction(async (tx) => {
       
       const existantUser = await tx.user.findUnique({
@@ -10,7 +14,7 @@ export const managerService = {
       });
 
       if (existantUser) {
-        throw new Error("Já existe uma conta com esse email.");
+        throw new Error("Email already exists.");
       }
 
 
@@ -38,16 +42,16 @@ export const managerService = {
     });
   },
   
-  getManagerByUserId: async (id: number) => {
-      return await prisma.$transaction(async (tx) => {
-      
-      const userFound = await tx.user.findUnique({
-        where: { id },
-        include: { manager: true },
-      });
 
+  getManagerByManagerId: async (managerId: number) => {
+    return await prisma.$transaction(async (tx) => {
+      const managerFound = await tx.manager.findUnique({
+        where: { id: managerId },
+        include: { user: true, },     });
 
-      return { userFound };
-    });
+      if (!managerFound) return null;
+
+      return { userFound: managerFound };
+    })
   }
-};
+}

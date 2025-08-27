@@ -1,10 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import Player from "lottie-react";
-import { Box, Button, Container, Paper, Typography } from "@mui/material";
-import workingWoman from "../../../public/animations/workingWoman.json";
-import LoginForm from "../components/login/loginForm.component";
+import { Container, Paper } from "@mui/material";
+import LoginForm from "../../components/login/loginForm.component";
 
 const LoginPage = () => {
   return (

@@ -55,14 +55,14 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
   },
 }));
 
-export default function PrimarySearchAppBar(userData: string) {
+export default function PrimarySearchAppBar(userData) {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const [mobileMoreAnchorEl, setMobileMoreAnchorEl] =
     React.useState<null | HTMLElement>(null);
 
   const isMenuOpen = Boolean(anchorEl);
   const isMobileMenuOpen = Boolean(mobileMoreAnchorEl);
-  const recruiterName = userData?.userFound?.name
+
 
   const handleProfileMenuOpen = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
@@ -175,7 +175,7 @@ export default function PrimarySearchAppBar(userData: string) {
             component="div"
             sx={{ display: { xs: 'none', sm: 'block' } }}
           >
-            {`Olá, ${userData?.userData?.userFound?.name}`}  
+            {`Olá, ${userData?.userData?.user.name}`}  
           </Typography>
           <Search>
             <SearchIconWrapper>

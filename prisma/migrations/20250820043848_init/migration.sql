@@ -15,7 +15,12 @@
 
 */
 -- CreateEnum
-CREATE TYPE "public"."Role" AS ENUM ('MANAGER', 'RECRUITER');
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'Role') THEN
+        CREATE TYPE "public"."Role" AS ENUM ('MANAGER', 'RECRUITER');
+    END IF;
+END$$;
 
 -- DropForeignKey
 ALTER TABLE "public"."Position" DROP CONSTRAINT "Position_companyId_fkey";

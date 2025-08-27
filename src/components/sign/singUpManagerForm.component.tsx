@@ -52,7 +52,7 @@ const CreateManagerAccountForm = () => {
          })
         )
 
-      router.push(`/manager/${result.user.id}`)
+      router.push(`/manager/${result.manager.id}`)
     } catch (err) {
       console.error("Erro na requisição:", err);
     }

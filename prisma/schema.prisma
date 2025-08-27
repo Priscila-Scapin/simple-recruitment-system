@@ -4,44 +4,113 @@ datasource db {
 }
 
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x", "linux-musl-openssl-3.0.x"]
 }
 
 enum Role {
   MANAGER
   RECRUITER
+  APPLICANT
+}
+
+enum Workmode {
+  REMOTE
+  HYBRID
+  ONSITE
+}
+
+enum AffirmativeActionGroup {
+  WOMEN
+  DISABILITY
+  BLACK_INDIGENOUS
 }
 
 model User {
-  id        Int      @id @default(autoincrement())
+  id        Int        @id @default(autoincrement())
   name      String
   password  String
-  email     String   @unique
+  email     String     @unique
   birthDate DateTime?
-  createdAt DateTime @default(now())
+  createdAt DateTime   @default(now())
   role      Role
   recruiter Recruiter?
   manager   Manager?
+  applicant Applicant? 
 }
 
 model Recruiter {
-  id        Int      @id @default(autoincrement())
-  bio       String?
-  avatar    String?
-  phone     String
-  company   String?
-  userId    Int      @unique
-  user      User     @relation(fields: [userId], references: [id])
-  createdAt DateTime @default(now())
+  id         Int          @id @default(autoincrement())
+  bio        String?
+  avatar     String?
+  phone      String
+  company    String?
+  userId     Int          @unique
+  user       User         @relation(fields: [userId], references: [id])
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @default(now())
+  Allocation Allocation[]
 }
 
 model Manager {
-  id        Int      @id @default(autoincrement())
-  bio       String?
-  avatar    String?
-  phone     String
-  company   String?
-  userId    Int      @unique
-  user      User     @relation(fields: [userId], references: [id])
-  createdAt DateTime @default(now())
+  id         Int          @id @default(autoincrement())
+  bio        String?
+  avatar     String?
+  phone      String
+  company    String?
+  userId     Int          @unique
+  user       User         @relation(fields: [userId], references: [id])
+  createdAt              DateTime                @default(now())
+  updatedAt              DateTime                @default(now())
+  Allocation Allocation[]
+}
+
+model Applicant {
+  id                     Int                     @id @default(autoincrement())
+  userId                 Int                     @unique
+  user                   User                    @relation(fields: [userId], references: [id])
+  recruiterId            Int?                    
+  bio                    String? 
+  phone                  String
+  avatar                 String?
+  genderIdentity         String? 
+  affirmativeActionGroup AffirmativeActionGroup?
+
+  resumeFile             String?
+  medicalFiles           String?
+
+  allocations            AllocationApplicant[]
+  createdAt              DateTime                @default(now())
+  updatedAt              DateTime                @default(now())
+}
+
+model Allocation {
+  id                     Int                     @id @default(autoincrement())
+  roleName               String
+  description            String
+  deadline               DateTime
+  workmode               Workmode
+  isAffirmativeAction    Boolean
+  affirmativeActionGroup AffirmativeActionGroup?
+
+  managerId              Int
+  manager                Manager  @relation(fields: [managerId], references: [id])
+  
+  recruiterId            Int?
+  recruiter              Recruiter? @relation(fields: [recruiterId], references: [id])
+
+  applicants             AllocationApplicant[]
+  createdAt              DateTime                @default(now())
+  updatedAt              DateTime                @default(now())
+}
+
+model AllocationApplicant {
+  id           Int        @id @default(autoincrement())
+  allocationId Int
+  allocation   Allocation @relation(fields: [allocationId], references: [id])
+  applicantId  Int
+  applicant    Applicant  @relation(fields: [applicantId], references: [id])
+  createdAt    DateTime   @default(now())
+
+  @@unique([allocationId, applicantId])
 }

@@ -5,8 +5,8 @@ import { useState } from 'react'
 import  Player  from 'lottie-react'
 import { Box, Button, Container, Paper, Typography } from '@mui/material';
 import workingWoman from '../../../public/animations/workingWoman.json'
-import CreateManagerAccountForm from '../components/sign/singUpManagerForm.component';
-import CreateRecruiterAccountForm from '../components/sign/singUpRecruiterForm.component'  
+import CreateManagerAccountForm from '../../components/sign/singUpManagerForm.component';
+import CreateRecruiterAccountForm from '../../components/sign/singUpRecruiterForm.component'  
 
 const SignPage = () => {
   const [step, setStep] = useState("firstStep")

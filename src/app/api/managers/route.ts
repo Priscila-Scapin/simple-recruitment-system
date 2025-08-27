@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { managerService } from "@/services/manager.service";
 import { managerSchema } from "@/schemas/manager.schema";
+import { managerService } from "@/services/manager.service";
 
 export const POST = async (req: Request) => {
   try {
@@ -27,6 +27,6 @@ export const GET = async (req: Request) => {
 
   const userId = parseInt(userIdStr, 10);
 
-  const result = await managerService.getManagerByUserId(userId);
+  const result = await managerService.getManagerByManagerId(userId);
   return NextResponse.json(result, { status: 200 });
 };

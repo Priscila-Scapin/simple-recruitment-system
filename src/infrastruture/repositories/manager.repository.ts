@@ -6,7 +6,7 @@ export const managerRepository = {
     bio?: string;
     phone: string;
     company?: string;
-  }) => prisma.recruiter.create({ data }),
+  }) => prisma.manager.create({ data }),
 
   findByUserId: async (userId: number) =>
     prisma.manager.findUnique({ where: { userId } }),

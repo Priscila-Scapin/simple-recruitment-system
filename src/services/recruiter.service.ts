@@ -1,52 +1,58 @@
-import { prisma } from "../infrastruture/prisma/client";
+import { z } from "zod";
 import { Role } from "@prisma/client";
+import { prisma } from "../infrastruture/prisma/client";
+import { recruiterSchema } from "../schemas/recruiter.schema";
+
+export type CreateRecruiterInput = z.infer<typeof recruiterSchema>;
 
 export const recruiterService = {
-  createRecruiterWithUser: async (data: any) => {
+  createRecruiterWithUser: async (data: CreateRecruiterInput) => {
+    const validatedData = recruiterSchema.parse(data);
+
     return await prisma.$transaction(async (tx) => {
+      const existingUser = await tx.user.findUnique({ where: { email: validatedData.email } });
 
-      const existingUser = await tx.user.findUnique({
-        where: { email: data.email },
-      });
-
-      if (existingUser) {
-        throw new Error("Já existe uma conta com esse email.");
-      }
+      if (existingUser) throw new Error("Email already exists.");
 
       const user = await tx.user.create({
         data: {
-          name: data.name,
-          email: data.email,
+          name: validatedData.name,
+          email: validatedData.email,
+          password: validatedData.password,
           role: Role.RECRUITER,
-          password: data.password,
-          birthDate: data.birthDate ? new Date(data.birthDate) : undefined,
+          birthDate: validatedData.birthDate,
+          recruiter: {
+            create: {
+              bio: validatedData.bio || null,
+              phone: validatedData?.phone || "",
+              avatar: validatedData.avatar || null,
+              company: validatedData.company || null,
+            },
+          },
         },
+        include: { recruiter: true },
       });
 
-      const recruiter = await tx.recruiter.create({
-        data: {
-          bio: data.bio || null,
-          phone: data.phone || null,
-          avatar: data.avatar || null,
-          company: data.company || null,
-          user: { connect: { id: user.id } }, 
-        },
-      });
-
-      return { user, recruiter };
+      return user;
     });
   },
 
-  getRecruiterByUserId: async (id: number) => {
+  getRecruiterByRecruiterId: async (recruiterId: number) => {
     return await prisma.$transaction(async (tx) => {
-    
-    const userFound = await tx.user.findUnique({
-      where: { id },
-      include: { manager: true },
+      const recruiterFound = await tx.recruiter.findUnique({
+        where: { id: recruiterId },
+        include: { user: true, },     });
+
+      if (!recruiterFound) return null;
+
+      return { userFound: recruiterFound };
+    })
+  },
+
+  getRecruiters: async () => {
+    return prisma.recruiter.findMany({
+      include: { user: true },
+      orderBy: { id: "asc" },
     });
-
-
-    return { userFound };
-  });
-}
+  },
 };

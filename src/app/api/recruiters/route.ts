@@ -17,16 +17,13 @@ export const POST = async (req: Request) => {
 };
 
 export const GET = async (req: Request) => {
-  const { searchParams } = new URL(req.url);
-  const userIdStr = searchParams.get("userId");
+  try {
+    const recruiters = await recruiterService.getRecruiters();
 
-  if (!userIdStr) {
-    return NextResponse.json({ error: "id is required" }, { status: 400 });
+    return NextResponse.json(recruiters, { status: 200 });
+  } catch (err: any) {
+    return NextResponse.json({ error: err.message }, { status: 400 });
   }
-
-  const userId = parseInt(userIdStr, 10);
-
-  const result = await recruiterService.getRecruiterByUserId(userId);
-  return NextResponse.json(result, { status: 200 });
 };
+
 

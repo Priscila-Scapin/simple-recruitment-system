@@ -8,8 +8,11 @@ export const managerSchema = z.object({
     (arg) => (typeof arg === "string" ? new Date(arg) : arg),
     z.date()
   ).optional(),
+
   bio: z.string().optional(),
   phone: z.string().min(8),
   company: z.string().optional(),
   avatar: z.string().url().optional(),
+
+  role: z.literal("MANAGER").optional()
 });
