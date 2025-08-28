@@ -3,8 +3,9 @@
 
 import { useState } from 'react'
 import  Player  from 'lottie-react'
-import { Box, Button, Container, Paper, Typography } from '@mui/material';
+import { redirect } from "next/navigation";
 import workingWoman from '../../public/animations/workingWoman.json'
+import { Box, Button, Container, Paper, Typography } from '@mui/material';
 import CreateManagerAccountForm from '../components/sign/singUpManagerForm.component';
 import CreateRecruiterAccountForm from '../components/sign/singUpRecruiterForm.component'  
 
@@ -121,7 +122,7 @@ const SignPage = () => {
 
               <Button
                 variant="outlined"
-                onClick={() => setStep("isRecruiter")}
+                onClick={() => redirect("/login")}
                 sx={{
                   width: "100%", 
                   marginTop: "8px",

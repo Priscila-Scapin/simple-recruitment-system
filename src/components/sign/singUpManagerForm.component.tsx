@@ -52,7 +52,7 @@ const CreateManagerAccountForm = () => {
          })
         )
 
-      router.push(`/manager/${result.manager.id}`)
+      router.push(`/manager/${result.user.id}`)
     } catch (err) {
       console.error("Erro na requisição:", err);
     }
@@ -156,6 +156,7 @@ const CreateManagerAccountForm = () => {
           <Button
             type="button"
             variant="outlined"
+            onClick={() => router.push("/recruiter")}
             disabled={isSubmitting}
             sx={{
               width: "100%",

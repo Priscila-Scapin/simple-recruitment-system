@@ -174,7 +174,7 @@ const AllocationForm = (recruiters) => {
       )}
 
       <Button type="submit" variant="contained" disabled={loading}>
-        {loading ? "Salvando..." : "Salvar Allocation"}
+        {loading ? "Salvando..." : "Salvar Vaga"}
       </Button>
 
       {error && <p style={{ color: "red" }}>{error}</p>}

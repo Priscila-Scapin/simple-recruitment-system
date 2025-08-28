@@ -1,9 +1,9 @@
 "use client";
 
-import { Box, Button, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
 import AddIcon from "@mui/icons-material/Add";
 import { useRouter, useParams } from "next/navigation";
+import { Box, Button, Typography } from "@mui/material";
 import { useRecruiters } from "../../../hooks/useRecruiter";
 import { useApplicants } from "../../../hooks/useApplicants";
 import { useAllocations } from "../../../hooks/useAllocations";
@@ -31,7 +31,7 @@ const RecruiterHomePage = () => {
 
   const getRecruiterData = async (id) => {
     try {
-      const response = await fetch(`/api/recruiters?userId=${id}`, {
+      const response = await fetch(`/api/recruiters/${id}`, {
         method: "GET",
         headers: { "Content-Type": "application/json" },
       });
@@ -41,7 +41,7 @@ const RecruiterHomePage = () => {
       }
 
       const data = await response.json();
-      setRecruiterData(data[0]);
+      setRecruiterData(data.userFound);
     } catch (err) {
       console.error(err);
     }
@@ -62,11 +62,11 @@ const RecruiterHomePage = () => {
       try {
         const allRecruiters = await getAllRecruiters();
         setRecruiters(allRecruiters);
-
         if (recruiterId) {
-          const allocationsData = await getAllocationsByRecruiter(Number(recruiterId));
+          const allocationsData = await getAllocationsByRecruiter(Number(recruiterData.user.id));
           setAllocations(allocationsData);
         }
+        console.log(allocationsData);
       } catch (err) {
         console.error("Error:", err);
       }
@@ -74,13 +74,21 @@ const RecruiterHomePage = () => {
 
     fetchRecruiters();
   }, [recruiterId, getAllRecruiters, getAllocationsByRecruiter, allocationChanged]);
+  console.log("test", recruiterData?.id);
+  useEffect(() => {
+    const fetchAllocations = async () => {
+      const allocationsData = await getAllocationsByRecruiter(Number(recruiterData?.id));
+      setAllocations(allocationsData);
+    };
+    fetchAllocations();
+  }, []);
 
   useEffect(() => {
     if (!recruiterId) return;
 
     const fetchApplicants = async () => {
       try {
-        const applicantsData = await getApplicantsByRecruiterId(Number(recruiterId));
+        const applicantsData = await getApplicantsByRecruiterId(Number(userData.id));
         setApplicants(applicantsData);
       } catch (err) {
         console.error("Erro ao carregar applicants:", err);

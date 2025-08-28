@@ -63,7 +63,7 @@ export default function PrimarySearchAppBar(userData) {
   const isMenuOpen = Boolean(anchorEl);
   const isMobileMenuOpen = Boolean(mobileMoreAnchorEl);
 
-
+console.log("userData?.userData?.user.name", userData)
   const handleProfileMenuOpen = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
   };

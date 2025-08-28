@@ -25,9 +25,11 @@ const CreateRecruiterAccountForm = () => {
       password: "",
     },
   });
+  
 
   const onSubmit = async (data: FormData) => {
     try {
+      console.log("FORM", data)
       const res = await fetch("/api/recruiters", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -53,7 +55,7 @@ const CreateRecruiterAccountForm = () => {
         })
       );
 
-      router.push(`/recruiter/${result.recruiter.id}`);
+      router.push(`/recruiter/${result.user.id}`);
     } catch (err) {
       console.error("Error:", err);
     }
