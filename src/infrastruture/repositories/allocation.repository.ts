@@ -21,19 +21,37 @@ export const allocationRepository = {
     });
   }, 
 
-  removeApplicant: async (allocationId: number, applicantId: number) => {
-    // Remove o applicant da tabela de ligação
-    await prisma.allocationApplicant.deleteMany({
-      where: {
-        allocationId,
-        applicantId,
+  async addApplicant(allocationId: number, applicantId: number) {
+    return prisma.allocation.update({
+      where: { id: allocationId },
+      data: {
+        applicants: {
+          connect: { id: applicantId },
+        },
+      },
+      include: {
+        applicants: { include: { user: true } },
       },
     });
-
-    // Retorna a allocation atualizada com os applicants restantes
-    return prisma.allocation.findUnique({
-      where: { id: allocationId },
-      include: { applicants: true },
-    });
   },
+
+removeApplicant: async (allocationId: number, applicantId: number) => {
+  return prisma.allocation.update({
+    where: { id: allocationId },
+    data: {
+      applicants: {
+        disconnect: { id: applicantId },
+      },
+    },
+    include: {
+      applicants: {
+        include: {
+          user: true,
+        },
+      },
+    },
+  });
+},
+
+
 };

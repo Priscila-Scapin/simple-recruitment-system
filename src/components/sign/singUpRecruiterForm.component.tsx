@@ -61,7 +61,6 @@ const CreateRecruiterAccountForm = () => {
 
   return (
     <Box>
-      <Box>Voltar</Box>
       <form onSubmit={handleSubmit(onSubmit)}>
         <Box display="flex" flexDirection="column" gap="16px">
           <Controller

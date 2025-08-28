@@ -165,7 +165,7 @@ export default function PrimarySearchAppBar(userData) {
             edge="start"
             color="inherit"
             aria-label="open drawer"
-            sx={{ mr: 2, backgroundColor: "rgba(8, 9, 13)" }}
+            sx={{ mr: 2 }}
           >
             <MenuIcon />
           </IconButton>

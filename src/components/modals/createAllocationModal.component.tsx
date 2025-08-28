@@ -51,7 +51,7 @@ const CreateAllocationModal: React.FC<CreateAllocationModalProps> = ({ open, onC
             component="h2"
             sx={{ mb: 2 }}
           >
-            Nova Allocation
+            Criar Vaga
           </Typography>
 
           <AllocationForm recruiters={recruiters}/>

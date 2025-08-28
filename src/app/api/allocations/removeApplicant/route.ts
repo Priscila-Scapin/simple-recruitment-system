@@ -10,7 +10,14 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ error: "Missing parameters" }, { status: 400 });
     }
 
-    const updatedAllocation = await allocationRepository.removeApplicant(allocationId, applicantId);
+    const updatedAllocation = await allocationRepository.removeApplicant(
+      Number(allocationId),
+      Number(applicantId)
+    );
+
+    if (!updatedAllocation) {
+      return NextResponse.json({ error: "Allocation not found" }, { status: 404 });
+    }
 
     return NextResponse.json(updatedAllocation, { status: 200 });
   } catch (err) {

@@ -20,6 +20,12 @@ enum Workmode {
   ONSITE
 }
 
+enum AllocationStatus {
+  FROZEN
+  DONE
+  ACTIVE
+}
+
 enum AffirmativeActionGroup {
   WOMEN
   DISABILITY
@@ -100,6 +106,10 @@ model Allocation {
   recruiter              Recruiter? @relation(fields: [recruiterId], references: [id])
 
   applicants             AllocationApplicant[]
+
+  status                 AllocationStatus        @default(ACTIVE)
+  approvedApplicantId    Int?  
+
   createdAt              DateTime                @default(now())
   updatedAt              DateTime                @default(now())
 }

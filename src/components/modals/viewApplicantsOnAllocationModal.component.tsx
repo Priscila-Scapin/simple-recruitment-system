@@ -23,12 +23,42 @@ interface ApplicantModalProps {
   open: boolean;
   onClose: () => void;
   allocationId: number;
-  onRemoveApplicant: (allocationId: number, applicantId: number) => void;
   applicantData: { id: number; name: string; bio?: string, user: any }[];
-//   handleRemoveApplicant: (applicantId: number) => void;
 }
 
-const ViewApplicantsOnProccessModal: React.FC<ApplicantModalProps> = ({ open, onClose, applicantData, role, onRemoveApplicant, allocationId }) => {
+const ViewApplicantsOnProccessModal: React.FC<ApplicantModalProps> = ({ open, onClose, applicantData, role, allocationId }) => {
+
+  const handleApproveApplicant = async (
+  allocationId: number,
+  applicantId: number
+) => {
+  if (!allocationId || !applicantId) {
+    console.log("Dados ausentes:", { allocationId, applicantId });
+    return;
+  }
+
+  console.log("Aprovando candidato:", { allocationId, applicantId });
+
+  try {
+      const response = await fetch(`/api/allocations/finishAllocation`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ allocationId, applicantId }),
+      });
+
+    if (!response.ok) {
+      const error = await response.text();
+      throw new Error(error);
+    }
+
+    const updatedAllocation = await response.json();
+    console.log("Allocation atualizada:", updatedAllocation);
+
+    setAllocationChanged?.((prev) => !prev);
+  } catch (err) {
+    console.error("Falha ao aprovar candidato:", err);
+  }
+};
 
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
@@ -53,36 +83,24 @@ const ViewApplicantsOnProccessModal: React.FC<ApplicantModalProps> = ({ open, on
                 sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}
               >
                <Box sx={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <Typography>{applicant.user.name}</Typography>
+                  <Typography>{applicant?.applicant?.user?.name}</Typography>
                   <Box>
                      {role === 'manager' && (
                         <Tooltip title="Aprovar candidato" arrow>
                            <IconButton 
                               color="success" 
-                              // onClick={onApprove}
+                              onClick={() => handleApproveApplicant(allocationId, applicant?.applicant?.id)}
                            >
                            <CheckCircleOutlineIcon />
                            </IconButton>
                         </Tooltip>
                      )}
-                     <Tooltip title="Remover candidato do processo" arrow>
-                        <IconButton
-                           edge="end"
-                           size="small"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onRemoveApplicant(allocationId, applicant.id);
-                           }}
-                        >
-                           <DeleteIcon fontSize="small" />
-                        </IconButton>
-                     </Tooltip>
                   </Box>
                </Box>
               </AccordionSummary>
               <AccordionDetails>
                 <Typography variant="body2" color="text.secondary">
-                  {applicant.bio || "Sem bio disponível."}
+                  {applicant?.applicant?.bio || "Sem bio disponível."}
                 </Typography>
               </AccordionDetails>
             </Accordion>

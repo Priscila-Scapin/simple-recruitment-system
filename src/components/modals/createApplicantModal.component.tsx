@@ -38,7 +38,7 @@ const CreateApplicantModal: React.FC<CreateApplicantModalProps> = ({ open, onClo
         component="h2"
         sx={{ mb: 2 }}
       >
-      Novo Applicant
+      Criar candidato
       </Typography>
       <ModalContent>
           <ApplicantForm recruiterId={recruiterId} />

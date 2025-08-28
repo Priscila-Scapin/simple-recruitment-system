@@ -2,7 +2,7 @@ import "./globals.css";
 import MuiThemeWrapper from "./theme/MuiThemeWrapper";
 
 export const metadata = {
-  title: "Meu App",
+  title: "Recruta fácil",
   description: "App com MUI e Next.js 13",
 };
 

@@ -97,7 +97,15 @@ export const allocationService = {
         deadline: "desc",
       },
        include: {
-        applicants: true, 
+        applicants: {
+          include: {
+            applicant: {
+              include: {
+                user: true,
+              }
+            }
+          }
+        }, 
       },
     });
   },
@@ -136,11 +144,10 @@ export const allocationService = {
     const { applicants, ...restData } = data;
 
     try {
-      console.log("APPP", applicants)
       const updated = await prisma.allocation.update({
         where: { id },
         data: {
-          ...data
+          ...restData,
         },
       });
 
@@ -151,19 +158,44 @@ export const allocationService = {
     }
   },
 
-  removeApplicantFromAllocation: async (allocationId: number, applicantId: number) => {
+  addApplicantToAllocation: async (allocationId: number, applicantId: number) => {
+    try {
+      const added = await prisma.allocationApplicant.create({
+        data: {
+          allocationId,
+          applicantId,
+        },
+        include: {
+          applicant: {
+            include: {
+              user: true,
+            },
+          },
+        },
+      });
+      return added;
+    } catch (err) {
+      console.error(err);
+      throw new Error("Failed to add applicant to allocation");
+    }
+  },
+
+removeApplicantFromAllocation: async (allocationId: number, applicantId: number) => {
   try {
-    await prisma.allocationApplicant.deleteMany({
-      where: {
-        allocationId,
-        applicantId,
+    const updatedAllocation = await prisma.allocation.update({
+      where: { id: allocationId },
+      data: {
+        applicants: {
+          disconnect: { id: applicantId },
+        },
       },
     });
 
-    return prisma.allocation.findUnique({
-      where: { id: allocationId },
-      include: { applicants: true },
-    });
+    if (!updatedAllocation) {
+      throw new Error("Allocation not found after removal");
+    }
+
+    return updatedAllocation;
   } catch (err) {
     console.error(err);
     throw new Error("Failed to remove applicant");

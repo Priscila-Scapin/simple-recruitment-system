@@ -1,7 +1,8 @@
 "use client";
 
-import { Button } from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
+import AddIcon from "@mui/icons-material/Add";
 import { useRouter, useParams } from "next/navigation";
 import { useRecruiters } from "../../../hooks/useRecruiter";
 import { useAllocations } from "../../../hooks/useAllocations";
@@ -84,11 +85,44 @@ const ManagerHomePage = () => {
     <>
       <PrimarySearchAppBar userData={managerData} />
       <CreateAllocationModal recruiters={recruiters} open={isCreateAllocationModalOpen} onClose={handleCloseAllocationModal} />
-      <Button onClick={handleOpenAllocationModal}>Criar Allocation</Button>
+      <Box display='flex' justifyContent='space-between' paddingX={2}>
+        <Typography variant='h6' sx={{ marginLeft: 5, marginTop: 3, fontWeight: "bold" }}>
+          Minhas vagas
+        </Typography>
+        <Button
+          size='small'
+          variant='text'
+          startIcon={<AddIcon />}
+          onClick={handleOpenAllocationModal}
+          sx={{
+            color: "grey.700",
+            "&:hover": {
+              backgroundColor: "grey.100",
+            },
+          }}
+        >
+          Criar Vaga
+        </Button>
+      </Box>
 
-      {allocations.map((allocation) => (
-        <AllocationCard key={allocation.id} allocationData={allocation} role="manager"/>
-      ))}
+      <Box
+        sx={{
+          gap: "20px",
+          padding: 2,
+          margin: "20px",
+          paddingLeft: 5,
+          display: "grid",
+          maxWidth: "1200px",
+          marginLeft: "70px",
+          borderRadius: "8px",
+          justifyContent: "center",
+          gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+        }}
+      >
+        {allocations.map((allocation) => (
+          <AllocationCard key={allocation.id} allocationData={allocation} role='manager' />
+        ))}
+      </Box>
     </>
   );
 };

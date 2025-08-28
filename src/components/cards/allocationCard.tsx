@@ -3,104 +3,112 @@
 import { useRouter } from "next/navigation";
 import React, { Fragment, useState } from "react";
 import { Box, Typography, Button, Menu, MenuItem } from "@mui/material";
-import ViewApplicantsOnProccessModal from '../../components/modals/viewApplicantsOnAllocationModal.component'
+import ViewApplicantsOnProccessModal from "../../components/modals/viewApplicantsOnAllocationModal.component";
 
 interface AllocationCardProps {
   allocationData: {
     id: number;
     role: string;
     roleName: string;
+    status?: boolean;
     deadline?: string;
     description?: string;
     recruiterName?: string;
+    applicants?: { applicantId: number; name: string }[];
   };
   applicants: { applicantId: number; name: string }[];
-  handleAddApplicant: (allocationId: number, applicantId: number) => void;
+  role: string;
+  setAllocationChanged?: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-const AllocationCard: React.FC<AllocationCardProps> = ({ allocationData, applicants, role }) => {
+const AllocationCard: React.FC<AllocationCardProps> = ({
+  role,
+  applicants,
+  allocationData,
+  setAllocationChanged,
+}) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const [selectedAllocationId, setSelectedAllocationId] = useState<number | null>(null);
 
   const router = useRouter();
   const open = Boolean(anchorEl);
 
+  const allocationApplicants = allocationData.applicants || [];
+  const approvedApplicant = allocationData?.applicants.find(
+  (applicant) => applicant.applicantId === allocationData.approvedApplicantId
+);
+
+console.log("APPROVED", approvedApplicant?.applicant.user.name)
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     setAnchorEl(event.currentTarget);
   };
-  console.log("NO SELEXT", allocationData)
 
   const handleClose = () => {
     setAnchorEl(null);
   };
 
-  const handleAddApplicant = async (allocationId: number, applicantId: number) => {
+  const handleAddApplicant = async (
+    allocationId: number,
+    applicantId: number
+  ) => {
+
     try {
-      const response = await fetch(`/api/allocations?id=${allocationId}`, {
+      const response = await fetch(`/api/allocations/addApplicant`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ applicants: [applicantId] }),
+        body: JSON.stringify({ allocationId, applicantId }),
       });
 
-      if (!response.ok) {
+       if (!response.ok) {
         const error = await response.text();
         throw new Error(error);
+      } else {
+        
       }
 
       const updatedAllocation = await response.json();
       console.log("Allocation updated:", updatedAllocation);
-      router.refresh();
+      setAllocationChanged(prev => !prev);
+      window.location.reload();
     } catch (err) {
       console.error("Failed to add applicant:", err);
     }
   };
 
-
-const handleRemoveApplicant = async (allocationId: number, applicantId: number) => {
-  try {
-    const response = await fetch(`/api/allocations/removeApplicant`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ allocationId, applicantId }),
-    });
-
-    if (!response.ok) {
-      const error = await response.text();
-      throw new Error(error);
-    }
-
-    const updatedAllocation = await response.json();
-    console.log("Allocation updated:", updatedAllocation);
-
-
-  } catch (err) {
-    console.error("Failed to remove applicant:", err);
-  }
-};
-
-
-
-  const handleSelectApplicant = (applicantId: number) => {
-    handleClose();
-    handleAddApplicant(allocationData.applicants);
+   const handleSelectApplicant = (allocationId: number, applicantId: number) => {
+      handleClose();
+      handleAddApplicant(allocationId, applicantId);
   };
-const allocationApplicants = allocationData.applicants
-console.log("applicants",allocationApplicants)
+
+
+
+
   return (
-    <Box sx={{ maxWidth: 400, margin: 0.5, padding: 2, border: '1px solid #ddd', borderRadius: 2 }}>
-      <Typography variant='h6' component='div'>
+    <Box
+      sx={{
+        maxWidth: 400,
+        margin: 0.5,
+        padding: 2,
+        border: "1px solid #ddd",
+        borderRadius: 2,
+      }}
+    >
+      <Typography variant="h6" component="div">
         {allocationData.roleName}
       </Typography>
 
       {allocationData.description && (
         <>
-          <Typography variant='subtitle2' fontWeight="bold" sx={{ mt: 2, mb: 1 }}>
+          <Typography
+            variant="subtitle2"
+            fontWeight="bold"
+            sx={{ mt: 2, mb: 1 }}
+          >
             Descrição
           </Typography>
-          <Typography variant='body2' color='text.secondary'>
+          <Typography variant="body2" color="text.secondary">
             {allocationData.description}
           </Typography>
         </>
@@ -108,10 +116,14 @@ console.log("applicants",allocationApplicants)
 
       {allocationData.recruiterName && (
         <>
-          <Typography variant='subtitle2' fontWeight="bold" sx={{ mt: 2, mb: 1 }}>
+          <Typography
+            variant="subtitle2"
+            fontWeight="bold"
+            sx={{ mt: 2, mb: 1 }}
+          >
             Recruiter
           </Typography>
-          <Typography variant='body2' color='text.secondary'>
+          <Typography variant="body2" color="text.secondary">
             {allocationData.recruiterName}
           </Typography>
         </>
@@ -119,48 +131,86 @@ console.log("applicants",allocationApplicants)
 
       {allocationData.deadline && (
         <>
-          <Typography variant='subtitle2' fontWeight="bold" sx={{ mt: 2, mb: 1 }}>
+          <Typography
+            variant="subtitle2"
+            fontWeight="bold"
+            sx={{ mt: 2, mb: 1 }}
+          >
             Prazo para encerramento
           </Typography>
-          <Typography variant='body2' color='text.secondary'>
+          <Typography variant="body2" color="text.secondary">
             {new Date(allocationData.deadline).toLocaleDateString("pt-BR")}
           </Typography>
         </>
       )}
-      {role === "recruiter" && (
-        <Fragment>
-            <Button variant="contained" fullWidth sx={{ mt: 3 }} onClick={handleClick}>
-              Adicionar Candidato ao Processo
-            </Button>
 
-            <Menu anchorEl={anchorEl} open={open} onClose={handleClose}>
-              {applicants?.map((applicant) => (
-                <MenuItem key={applicant.id} onClick={() => handleSelectApplicant(applicant.id)}>
-                  {applicant.user.name}
-                </MenuItem>
-              ))}
-            </Menu>
+      {role === "recruiter" && allocationData.status === "ACTIVE" &&(
+        <Fragment>
+          <Button
+            variant="contained"
+            fullWidth
+            sx={{ mt: 3 }}
+            onClick={handleClick}
+          >
+            Adicionar Candidato ao Processo
+          </Button>
+
+          <Menu anchorEl={anchorEl} open={open} onClose={handleClose}>
+            {applicants?.map((applicant) => (
+              <MenuItem
+                key={applicant.applicantId}
+                onClick={() =>
+                  handleSelectApplicant(allocationData.id, applicant.id)
+                }
+              >
+                {applicant.user.name}
+              </MenuItem>
+            ))}
+          </Menu>
         </Fragment>
       )}
-      {role === "manager" && (
-        <Button variant="contained" fullWidth sx={{ mt: 3 }} onClick={handleClick}>
-          Avaliar Candidatos
-        </Button>
-      )}
+
       <ViewApplicantsOnProccessModal
         role={role}
         open={isModalOpen}
-        applicantData={applicants} 
+        applicantData={allocationApplicants}
         allocationId={allocationData.id}
         onClose={() => setIsModalOpen(false)}
-        onRemoveApplicant={(allocationId, applicantId) => {
-          void handleRemoveApplicant(allocationId, applicantId);
-        }}
       />
-      <Button variant="contained" fullWidth sx={{ mt: 2 }} onClick={() => setIsModalOpen(!isModalOpen)}>          
+
+     {allocationData.status === "DONE" ? (
+        <Box
+          sx={{
+            mt: 2,
+            p: 2,
+            border: "1px solid #ddd",
+            borderRadius: 2,
+            maxWidth: "100%",
+          }}
+        >         
+          <Typography variant="body2" color="text.secondary">
+              <Box component="span" fontWeight="bold" marginRight="8px">
+                Vaga encerrada em:
+              </Box>
+            {new Date(allocationData.updatedAt).toLocaleDateString("pt-BR")}
+          </Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+            <Box component="span" fontWeight="bold" marginRight="8px">
+              Candidato aprovado:
+            </Box>
+            {approvedApplicant.applicant.user.name}
+          </Typography>
+        </Box>
+      ) : (
+      <Button
+        variant="contained"
+        fullWidth
+        sx={{ mt: 2 }}
+        onClick={() => setIsModalOpen(!isModalOpen)}
+      >
         Visualizar candidatos no processo
       </Button>
-      
+      )}
     </Box>
   );
 };
