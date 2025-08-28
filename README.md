@@ -60,7 +60,7 @@ Para rodar este projeto é necessário instalar:
 - [ ]  Implementar criptografia com bcrypt;
 - [ ]  Aprimorar a implementação da proteção das rotas;
 - [ ]  Modelar a entidade de usuários no backend e estruturar seu gerenciamento;
-- [ ]  Modelar a entidade de vagas (allocation) no backend e estruturar seu gerenciamento;
+- [X]  Modelar a entidade de vagas (allocation) no backend e estruturar seu gerenciamento;
 
 
 🎨 Fixes, melhorias e implementações no Frontend:
@@ -74,7 +74,7 @@ Para rodar este projeto é necessário instalar:
 💻 Telas: 
 
 - [ ]  Estruturar page de vaga;
-- [ ]  Finalizar home de manager;
+- [X]  Finalizar home de manager;
 - [ ]  Finalizar home de recrutador;
 - [ ]  Estruturar page "unauthorized";
 - [ ]  Estuturar page de perfil de manager;
