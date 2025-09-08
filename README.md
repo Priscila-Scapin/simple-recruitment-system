@@ -1,14 +1,14 @@
-## 🚀 Sistema de Gestão de Recrutamento e Seleção
+## 🚀 Recruitment Management System
 
-Este projeto é um sistema de gerenciamento de recrutamento e seleção. Como essa é uma área com muitos dados e processos, a ideia é oferecer uma plataforma que centralize informações e ferramentas essenciais ao fluxo de recrutamento/seleção, disponibilizando-as de maneira simples, intuitiva e acessível para todos os profissionais envolvidos.
+This project is a recruitment and selection management system. Since this field involves a large amount of data and multiple processes, the goal is to provide a platform that centralizes essential information and tools for the recruitment and selection workflow, making them simple, intuitive, and easily accessible to all professionals involved.
 
-⚠️ Este é um projeto em andamento, de modo que ainda há implementações pendentes. A lista de itens em __"Próximos passos"__ pode aumentar.
+⚠️ This is an ongoing project, so there are still pending implementations. The list of items in __"Next Steps"__ may grow.
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## 🛠️ Tools
 
-🧱 Estrutura
+🧱 Infra
 - Docker
 - Next.js  
 
@@ -21,64 +21,64 @@ Este projeto é um sistema de gerenciamento de recrutamento e seleção. Como es
 ⚙️ Backend
 - Prisma ORM
 
-💾 Banco de Dados
+💾 Database
 - PostgreSQL
 ---
 
-### 💻 Como rodar o projeto
-Para rodar este projeto é necessário instalar:
+### 💻 Running the project
+To run this project, you need to install:
 - NodeJs 
 - Docker;
 - pnpm ou npm;
 - Docker compose. *
 
-1. Clonar o projeto usando o comando abaixo: 
+1. Clone the project using the command below: 
     <pre markdown="1">git clone git@gitlab.com:priscilascapin/sistema-de-recrutamento-e-selecao.git</pre>
 
-2. Configurar as variáveis de ambiente copiando o conteúdo do arquivo .env.example para o arquivo .env (você precisará criá-lo).
+2. Set up the environment variables by copying the contents of the .env.example file into a .env file (you will need to create it).
 
-3. Instalar as dependências: 
+3. Install the dependencies:
     <pre markdown="1">npm install</pre>
 
-3. Dentro da pasta root do projeto, subir os containeres usando o comando abaixo: 
+3. From the project’s root folder, start the containers using the command below:
     <pre markdown="1">docker compose up -d</pre>
 
-4. Dentro da pasta root do projeto, rodar as migrations: 
+4. From the project’s root folder, run the migrations:
     <pre markdown="1">npx migrate prisma deploy</pre>
 
 
-💡* _Recomenda-se o uso do Docker Desktop, mais simples de visualizar e já inclui o Docker compose._,
+💡* _Using Docker Desktop is recommended, as it is easier to visualize and already includes Docker Compose._,
 
 ---
 
-### 🛣️ Próximos passos:
+### 🛣️ Next steps:
 
-🪛 Fixes, melhorias e implementações no backend: 
+🪛 Fixes, improvements, and implementations in the backend: 
 
-- [ ]  Implementar autenticação com jwt;
-- [ ]  Implementação de testes com Jest;
-- [ ]  Implementar criptografia com bcrypt;
-- [ ]  Aprimorar a implementação da proteção das rotas;
-- [ ]  Modelar a entidade de usuários no backend e estruturar seu gerenciamento;
-- [X]  Modelar a entidade de vagas (allocation) no backend e estruturar seu gerenciamento;
-
-
-🎨 Fixes, melhorias e implementações no Frontend:
-
-- [ ]  Implementação de testes com Jest;
-- [ ]  Adicionar seletor de modo light/dark;
-- [ ]  Adicionar loaders e componentes de empty state;
-- [ ]  Aprimorar o estilo implementando um Theme provider para uniformizar idioma e fontes de maneira mais efetiva;
+- [ ]  Implement JWT authentication;
+- [ ]  Implement tests with Jest;
+- [ ]  Implement encryption with bcrypt;
+- [ ]  Enhance the implementation of route protection;
+- [ ]  Model the user entity in the backend and structure its management;
+- [X]  Model the job/position (allocation) entity in the backend and structure its management;
 
 
-💻 Telas: 
+🎨 Fixes, improvements, and implementations on the frontend:
 
-- [ ]  Estruturar page de vaga;
-- [X]  Finalizar home de manager;
-- [ ]  Finalizar home de recrutador;
-- [ ]  Estruturar page "unauthorized";
-- [ ]  Estuturar page de perfil de manager;
-- [ ]  Estuturar page de perfil de recrutador;
+- [ ]  Implement tests with Jest;
+- [ ]  Add a light/dark mode selector;
+- [ ]  Add loaders and empty state components;
+- [ ]  Enhance styling by implementing a Theme Provider to standardize language and fonts more effectively;
+
+
+💻 Pages: 
+
+- [ ]  Structure the job/position page;
+- [X]  Finalize the manager home page;
+- [ ]  Finalize the recruiter home page;
+- [ ]  Structure the "Unauthorized" page;
+- [ ]  Structure the manager profile page;
+- [ ]  Structure the recruiter profile page;
 
 
 
